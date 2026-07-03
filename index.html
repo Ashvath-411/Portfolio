@@ -2,10 +2,53 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/Portfolio/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ashvath-portfolio</title>
-    <script type="module" crossorigin src="/Portfolio/assets/index-YI-zo2CK.js"></script>
+
+    <!-- Prevents a flash of default (white) background before React mounts and the
+         app's own stylesheet is injected — see html/body rule in Portfolio.jsx's css
+         for the post-mount mirror of this. -->
+    <style>html,body{background:#161617;margin:0;overflow-x:hidden;min-height:100%}</style>
+
+    <title>Ashvath Parameswaran — Software Engineer</title>
+    <meta name="description" content="Software engineer building retrieval systems, agent infrastructure, and full-stack products — from embedded C to cloud. Portfolio of Ashvath Parameswaran, Chennai, India." />
+    <link rel="canonical" href="https://ashvath-411.github.io/Portfolio/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Ashvath Parameswaran — Software Engineer" />
+    <meta property="og:description" content="Software engineer building retrieval systems, agent infrastructure, and full-stack products — from embedded C to cloud." />
+    <meta property="og:image" content="https://ashvath-411.github.io/Portfolio/og-image.webp" />
+    <meta property="og:url" content="https://ashvath-411.github.io/Portfolio/" />
+
+    <!-- Twitter / X card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Ashvath Parameswaran — Software Engineer" />
+    <meta name="twitter:description" content="Software engineer building retrieval systems, agent infrastructure, and full-stack products — from embedded C to cloud." />
+    <meta name="twitter:image" content="https://ashvath-411.github.io/Portfolio/og-image.webp" />
+
+    <link rel="icon" type="image/svg+xml" href="/Portfolio/favicon.svg" />
+
+    <!-- Fonts: loaded as early <link>s (not CSS @import inside the JS-injected
+         stylesheet) so they start fetching immediately instead of waiting on the bundle. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.cdnfonts.com" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" />
+    <link rel="stylesheet" href="https://fonts.cdnfonts.com/css/editors-note" />
+    <link rel="stylesheet" href="https://fonts.cdnfonts.com/css/axiforma" />
+
+    <!-- Google Analytics 4 -->
+    <!-- TODO: replace G-XXXXXXXXXX below (both places) with your real GA4 Measurement ID from analytics.google.com -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      // Consent Mode default: no analytics storage until the visitor accepts the cookie banner.
+      gtag('consent', 'default', { analytics_storage: 'denied' });
+      gtag('config', 'G-XXXXXXXXXX', { anonymize_ip: true });
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script type="module" crossorigin src="/Portfolio/assets/index-BgHP7UrQ.js"></script>
     <link rel="stylesheet" crossorigin href="/Portfolio/assets/index-x1XGuNl0.css">
   </head>
   <body>
