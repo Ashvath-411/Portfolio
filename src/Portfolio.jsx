@@ -56,17 +56,17 @@ const Instagram = iconBase(
   </>
 );
 
-import heroImg from "./assets/hero-concert.jpeg";
-import podiumImg from "./assets/podium.jpeg";
-import ssnLogo from "./assets/ssn-logo.png";
-import hdfcIcon from "./assets/hdfc-icon.png";
+import heroImg from "./assets/hero-concert.webp";
+import podiumImg from "./assets/podium.webp";
+import ssnLogo from "./assets/ssn-logo.webp";
+import hdfcIcon from "./assets/hdfc-icon.webp";
 import gigflowLogo from "./assets/gigflow-logo.svg";
-import munLogo from "./assets/ssn-snuc-mun-logo.png";
-import ieeeLogo from "./assets/ieee-cs-white.png";
-import inventeLogo from "./assets/invente-icon.png";
-import insta1 from "./assets/insta-1.jpeg";
-import insta2 from "./assets/insta-2.jpeg";
-import insta3 from "./assets/insta-3.jpeg";
+import munLogo from "./assets/ssn-snuc-mun-logo.webp";
+import ieeeLogo from "./assets/ieee-cs-white.webp";
+import inventeLogo from "./assets/invente-icon.webp";
+import insta1 from "./assets/insta-1.webp";
+import insta2 from "./assets/insta-2.webp";
+import insta3 from "./assets/insta-3.webp";
 const ASSETS = {
   hero: heroImg, podium: podiumImg, ssn: ssnLogo, hdfc: hdfcIcon,
   gigflow: gigflowLogo, mun: munLogo, ieee: ieeeLogo, invente: inventeLogo,
@@ -82,9 +82,27 @@ const LINKS = {
 };
 
 const INSTA_POSTS = [
-  { id: "DZsFDxszk5Q", img: insta1 },
-  { id: "DCO5rILTesW", img: insta2 },
-  { id: "DKZgujVMBv2", img: insta3 },
+  {
+    id: "DZsFDxszk5Q",
+    img: insta1,
+    w: 720,
+    h: 1280,
+    alt: "Instagram reel thumbnail for a piano cover of \"Human Nature,\" keyboard lit blue",
+  },
+  {
+    id: "DCO5rILTesW",
+    img: insta2,
+    w: 540,
+    h: 960,
+    alt: "Instagram reel thumbnail for a piano mashup of \"Glimpse of Us\" and \"La La Land,\" candlelit",
+  },
+  {
+    id: "DKZgujVMBv2",
+    img: insta3,
+    w: 1290,
+    h: 2294,
+    alt: "Instagram reel thumbnail for a piano cover of \"Mouna Ragam\" by Ilaiyaraaja",
+  },
 ];
 
 const NAV = [
@@ -95,6 +113,96 @@ const NAV = [
   { id: "background", label: "Background", Icon: GraduationCap },
   { id: "contact", label: "Contact", Icon: Mail },
 ];
+
+/* Brand marks via simple-icons (jsdelivr CDN, no bundle cost). Muted/mono by
+   default, real brand color revealed on hover — see .tech-ic in css. Slugs
+   are verified against the package; tools without a real brand mark
+   (LangGraph specifically, ChromaDB, NetworkX, generic sensors/GenAI) are
+   left out rather than shown with a mismatched icon. */
+const simpleIcon = (slug) =>
+  `https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/${slug}.svg`;
+
+function TechIcons({ items, delayBase = 0 }) {
+  return (
+    <div className="tech-row">
+      {items.map(({ slug, name }, i) => (
+        <img
+          key={slug}
+          className="tech-ic"
+          src={simpleIcon(slug)}
+          alt=""
+          title={name}
+          width={16}
+          height={16}
+          loading="lazy"
+          data-reveal
+          data-d={delayBase + i * 60}
+        />
+      ))}
+    </div>
+  );
+}
+
+/* Abstract node-graph, standing in for the "systems/agent infrastructure"
+   language in the copy. Four distinct layouts (one per project, each echoing
+   what the project actually does) sharing one visual system — same stroke
+   weight, same node/pulse/idle-pulse CSS — so they read as one family, not
+   four unrelated decorations. Picks up each card's own --tint via
+   currentColor. */
+const PROJECT_GRAPHICS = {
+  // SAR — branching investigation tree (agent swarm fanning out)
+  sar: {
+    lines: ["M132,24 L94,56 L70,112", "M94,56 L140,84 L128,140"],
+    pulses: ["M132,24 L94,56 L70,112", "M94,56 L140,84 L128,140"],
+    nodes: [[132, 24, 3.2], [94, 56, 2.6], [70, 112, 3], [140, 84, 2.2], [128, 140, 2.6]],
+  },
+  // GigFlow — hub with radiating spokes (fragmented income sources -> one place)
+  gig: {
+    lines: ["M116,104 L150,54", "M116,104 L90,44", "M116,104 L58,88", "M116,104 L144,150"],
+    pulses: ["M116,104 L150,54", "M116,104 L144,150"],
+    nodes: [[116, 104, 3.4], [150, 54, 2.2], [90, 44, 2.2], [58, 88, 2.4], [144, 150, 2.4]],
+  },
+  // Namma Ration — hexagonal ring (slots arranged around a grid, signal
+  // circulating the loop rather than branching, reads as more "distributed")
+  ration: {
+    lines: ["M100,48 L136,69 L136,111 L100,132 L64,111 L64,69 Z"],
+    pulses: ["M100,48 L136,69 L136,111 L100,132 L64,111 L64,69 Z"],
+    nodes: [[100, 48, 2.6], [136, 69, 2.2], [136, 111, 2.6], [100, 132, 2.2], [64, 111, 2.8], [64, 69, 2.2]],
+  },
+  // Smart Glove — straight-line signal trace (oscilloscope/EKG read on raw
+  // sensor data, matching IMU/flex-sensor language in the copy). Own wide
+  // viewBox since this one runs edge-to-edge as a horizontal band rather
+  // than sitting in the corner like the other three.
+  glove: {
+    viewBox: "0 0 400 110",
+    lines: ["M6,64 L30,64 L42,20 L54,100 L66,64 L90,64 L102,16 L114,96 L126,64 L150,64 L162,12 L174,100 L186,64 L210,64 L222,20 L234,96 L246,64 L270,64 L282,16 L294,100 L306,64 L330,64 L342,20 L354,96 L366,64 L400,64"],
+    pulses: ["M6,64 L30,64 L42,20 L54,100 L66,64 L90,64 L102,16 L114,96 L126,64 L150,64 L162,12 L174,100 L186,64 L210,64 L222,20 L234,96 L246,64 L270,64 L282,16 L294,100 L306,64 L330,64 L342,20 L354,96 L366,64 L400,64"],
+    nodes: [[6, 64, 2.6], [54, 100, 2.4], [114, 96, 2.2], [234, 96, 2.2], [354, 96, 2.4], [400, 64, 2.6]],
+  },
+};
+
+function ProjectGraphic({ variant }) {
+  const g = PROJECT_GRAPHICS[variant];
+  return (
+    <svg
+      className={"proj-graphic" + (g.viewBox ? " proj-graphic-wide" : "")}
+      viewBox={g.viewBox || "0 0 160 160"}
+      preserveAspectRatio={g.viewBox ? "none" : undefined}
+      fill="none"
+      aria-hidden="true"
+    >
+      {g.lines.map((d, i) => (
+        <path key={"l" + i} className="pg-line" d={d} />
+      ))}
+      {g.pulses.map((d, i) => (
+        <path key={"p" + i} className={"pg-pulse" + (i % 2 ? " pg-pulse-b" : "")} d={d} />
+      ))}
+      {g.nodes.map(([cx, cy, r], i) => (
+        <circle key={"n" + i} className="pg-node" cx={cx} cy={cy} r={r} />
+      ))}
+    </svg>
+  );
+}
 
 /* ============================ hooks ================================ */
 
@@ -148,6 +256,57 @@ function useScrollSpy(ids) {
     return () => io.disconnect();
   }, [ids]);
   return active;
+}
+
+/** Dot-grid background: idles with layered sine drift ("water" at rest), and
+ *  scroll drives a velocity target that the display position *fast-follows*
+ *  (starts moving within a couple frames — no lag on the way in) while the
+ *  target itself decays smoothly after scrolling stops (~700ms glide to
+ *  rest — the "water" part). Two separate rates, tuned so onset feels
+ *  immediate and only the settle feels unhurried, the way Apple's scroll
+ *  effects read. */
+function useFluidGrid(ref) {
+  useEffect(() => {
+    if (reducedMotion() || !ref.current) return;
+    let raf = 0;
+    let lastY = window.scrollY;
+    let velocityTarget = 0; // spikes on scroll input, decays on its own
+    let displayY = 0; // fast-follows velocityTarget
+    let lastT = performance.now();
+    const FOLLOW = 0.32; // how fast displayY closes the gap to the target, per frame
+    const DECAY = 0.915; // per-frame decay of the target once input stops (~700ms to rest)
+
+    const onScroll = () => {
+      const y = window.scrollY;
+      velocityTarget += (y - lastY) * 0.55;
+      velocityTarget = Math.max(-90, Math.min(90, velocityTarget));
+      lastY = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    const tick = (t) => {
+      const dt = Math.min((t - lastT) / 16.7, 3);
+      lastT = t;
+
+      displayY += (velocityTarget - displayY) * Math.min(FOLLOW * dt, 1);
+      velocityTarget *= Math.pow(DECAY, dt);
+
+      const time = t / 1000;
+      const idleX = Math.sin(time * 0.32) * 16 + Math.sin(time * 0.15) * 9;
+      const idleY = Math.cos(time * 0.26) * 13 + Math.sin(time * 0.1) * 7;
+
+      const el = ref.current;
+      if (el) {
+        el.style.transform = `translate3d(${idleX}px, ${idleY + displayY}px, 0)`;
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, [ref]);
 }
 
 /** Scroll parallax on the hero image wrapper (Ken Burns runs on the img itself) */
@@ -220,21 +379,55 @@ function useHeadlineExit() {
   }, []);
 }
 
-/** Adds .play to the piano when it enters view (starts the looping phrase) */
+/** Adds .play to the piano when it's in view and the pointer isn't on it —
+ *  hovering any key stops the scripted loop immediately (so a real hover
+ *  press isn't fighting a frozen keyframe on the same properties), and the
+ *  loop resumes 1.2s after the pointer leaves, not instantly. */
 function usePianoTrigger(ref) {
   useEffect(() => {
     if (!ref.current) return;
     if (reducedMotion()) return;
+    const el = ref.current;
+    let inView = false;
+    let hovering = false;
+    let resumeTimer = 0;
+
+    const sync = () => {
+      el.classList.toggle("play", inView && !hovering);
+    };
+
     const io = new IntersectionObserver(
       (entries) => {
-        entries.forEach((e) =>
-          e.target.classList.toggle("play", e.isIntersecting)
-        );
+        entries.forEach((e) => {
+          inView = e.isIntersecting;
+          sync();
+        });
       },
       { threshold: 0.4 }
     );
-    io.observe(ref.current);
-    return () => io.disconnect();
+    io.observe(el);
+
+    const onEnter = () => {
+      clearTimeout(resumeTimer);
+      hovering = true;
+      sync();
+    };
+    const onLeave = () => {
+      clearTimeout(resumeTimer);
+      resumeTimer = window.setTimeout(() => {
+        hovering = false;
+        sync();
+      }, 1200);
+    };
+    el.addEventListener("pointerenter", onEnter);
+    el.addEventListener("pointerleave", onLeave);
+
+    return () => {
+      io.disconnect();
+      el.removeEventListener("pointerenter", onEnter);
+      el.removeEventListener("pointerleave", onLeave);
+      clearTimeout(resumeTimer);
+    };
   }, [ref]);
 }
 
@@ -346,7 +539,7 @@ function Stat({ children, cap, tinted }) {
   );
 }
 
-function InstaCard({ id, img, index }) {
+function InstaCard({ id, img, w, h, alt, index }) {
   return (
     <a
       className="insta-card"
@@ -356,7 +549,7 @@ function InstaCard({ id, img, index }) {
       data-reveal
       data-d={index * 80}
     >
-      <img className="insta-thumb" src={img} alt="" />
+      <img className="insta-thumb" src={img} alt={alt} width={w} height={h} loading="lazy" />
       <span className="insta-cap">
         View post <ArrowUpRight size={12} />
       </span>
@@ -399,6 +592,36 @@ function Piano() {
   );
 }
 
+/* GA4 is loaded in index.html with Consent Mode defaulted to denied — this
+   banner is what flips analytics_storage to granted, or leaves it denied. */
+function ConsentBanner() {
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (!window.localStorage.getItem("cookie-consent")) setVisible(true);
+  }, []);
+  const respond = (accepted) => {
+    window.localStorage.setItem("cookie-consent", accepted ? "granted" : "denied");
+    if (accepted && typeof window.gtag === "function") {
+      window.gtag("consent", "update", { analytics_storage: "granted" });
+    }
+    setVisible(false);
+  };
+  if (!visible) return null;
+  return (
+    <div className="consent-banner" role="dialog" aria-label="Cookie consent">
+      <p>
+        This site uses cookies for basic visit analytics. No ads, no
+        third-party tracking beyond that.
+      </p>
+      <div className="consent-actions">
+        <button className="consent-btn ghost" onClick={() => respond(false)}>Decline</button>
+        <button className="consent-btn" onClick={() => respond(true)}>Accept</button>
+      </div>
+    </div>
+  );
+}
+
 /* ============================== page =============================== */
 
 export default function Portfolio() {
@@ -409,11 +632,13 @@ export default function Portfolio() {
   const heroWrap = useRef(null);
   const heroMotion = useRef(null);
   useHeroParallax(heroWrap, heroMotion);
+  const bgGrid = useRef(null);
+  useFluidGrid(bgGrid);
 
   return (
     <div className={"page" + (navOpen ? " nav-open" : "")}>
       <style>{css}</style>
-      <div className="bg-grid" aria-hidden="true" />
+      <div className="bg-grid" ref={bgGrid} aria-hidden="true" />
       <div className="bg-ambient" aria-hidden="true" />
       <Sidebar active={active} open={navOpen} setOpen={setNavOpen} />
 
@@ -422,11 +647,11 @@ export default function Portfolio() {
         <section id="home" className="section">
           <div className="grid">
             {/* hero — full-bleed, Ken Burns + parallax, ambient glow */}
-            <div className="hero-wrap c8" data-reveal ref={heroWrap}>
+            <div className="hero-wrap c9" data-reveal ref={heroWrap}>
               <div className="hero-glow" aria-hidden="true" />
               <div className="hero">
                 <div className="hero-motion" ref={heroMotion}>
-                  <img className="hero-img" src={ASSETS.hero} alt="" aria-hidden="true" />
+                  <img className="hero-img" src={ASSETS.hero} alt="" aria-hidden="true" width={3072} height={2048} />
                 </div>
                 <div className="hero-fade" aria-hidden="true" />
                 <div className="hero-copy">
@@ -441,7 +666,7 @@ export default function Portfolio() {
             </div>
 
             {/* right stack */}
-            <div className="stack c4">
+            <div className="stack c3">
               <button
                 className="tile now"
                 data-reveal
@@ -449,7 +674,7 @@ export default function Portfolio() {
                 onClick={() => document.getElementById("work")?.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth" })}
               >
                 <div className="now-top">
-                  <span className="hdfc-mark"><img src={ASSETS.hdfc} alt="HDFC Bank" /></span>
+                  <span className="hdfc-mark"><img src={ASSETS.hdfc} alt="HDFC Bank" width={1487} height={1475} /></span>
                   <ArrowUpRight size={18} className="tile-arrow" />
                 </div>
                 <p className="kicker">Previously</p>
@@ -478,7 +703,7 @@ export default function Portfolio() {
           <div className="grid">
             <div className="tile xp c12" data-reveal>
               <div className="xp-head">
-                <span className="hdfc-mark lg"><img src={ASSETS.hdfc} alt="HDFC Bank" /></span>
+                <span className="hdfc-mark lg"><img src={ASSETS.hdfc} alt="HDFC Bank" width={1487} height={1475} loading="lazy" /></span>
                 <div>
                   <h3 className="tile-title">HDFC Bank</h3>
                   <p className="sub">Business Solutions Group · Credit Cards</p>
@@ -528,6 +753,7 @@ export default function Portfolio() {
           <SectionHead kicker="Projects" title="Selected work" />
           <div className="grid">
             <div className="tile proj sar c7" data-reveal>
+              <ProjectGraphic variant="sar" />
               <p className="kicker tinted-k">Mar 2026 · LangGraph · Llama 3.1 · Neptune · Hyperledger</p>
               <h3 className="tile-title">SAR AI Narrative Generator</h3>
               <p className="body">
@@ -537,22 +763,30 @@ export default function Portfolio() {
                 pattern detection, with compliance enforced through Hyperledger
                 Fabric anchoring and a SHA-256/AES-256 PII masking gateway.
               </p>
-              <div className="proj-foot">
-                <Stat cap="less time per report, from 6 hours to 30 minutes">
-                  <Count to={90} suffix="%" />
-                </Stat>
-              </div>
+              <p className="proj-stat">
+                <span className="proj-figure"><Count to={90} suffix="%" /></span>
+                &nbsp;less time per report — 6 hours down to 30 minutes.
+              </p>
+              <TechIcons
+                items={[
+                  { slug: "langchain", name: "LangGraph" },
+                  { slug: "meta", name: "Llama 3.1" },
+                  { slug: "amazonaws", name: "Amazon Neptune" },
+                  { slug: "hyperledger", name: "Hyperledger Fabric" },
+                ]}
+              />
             </div>
 
             <div className="tile proj gig c5" data-reveal data-d="100">
+              <ProjectGraphic variant="gig" />
               <div className="proj-top">
-                <p className="kicker tinted-k">Nov–Dec 2025 · FastAPI · React · OpenAI API</p>
+                <p className="kicker tinted-k">Nov–Dec 2025</p>
                 <a className="chip-link" href={LINKS.gigflow} target="_blank" rel="noreferrer">
                   Live demo <ArrowUpRight size={14} />
                 </a>
               </div>
               <div className="gig-lockup">
-                <img src={ASSETS.gigflow} alt="" />
+                <img src={ASSETS.gigflow} alt="" width={40} height={40} loading="lazy" />
                 <span className="tile-title">GigFlow</span>
               </div>
               <p className="body">
@@ -561,10 +795,18 @@ export default function Portfolio() {
                 parses natural language transaction descriptions into
                 structured financial data.
               </p>
+              <TechIcons
+                items={[
+                  { slug: "fastapi", name: "FastAPI" },
+                  { slug: "react", name: "React" },
+                  { slug: "openai", name: "OpenAI API" },
+                ]}
+              />
             </div>
 
             <div className="tile proj ration c5" data-reveal>
-              <p className="kicker tinted-k">Dec 2025–Jan 2026 · Firebase · Flutter · Dialogflow CX</p>
+              <ProjectGraphic variant="ration" />
+              <p className="kicker tinted-k">Dec 2025–Jan 2026</p>
               <h3 className="tile-title">Namma Ration</h3>
               <p className="body">
                 A high-concurrency serverless scheduling layer on Firebase
@@ -573,15 +815,22 @@ export default function Portfolio() {
                 on Dialogflow CX and a Flutter app with live inventory and
                 GPS-tracked delivery.
               </p>
-              <div className="proj-foot">
-                <Stat cap="teams outperformed, runner-up at GDG TechSprint '25 and TITANIUM 2026">
-                  <Count to={100} suffix="+" />
-                </Stat>
-              </div>
+              <p className="proj-stat">
+                <span className="proj-figure"><Count to={100} suffix="+" /></span>
+                &nbsp;teams outperformed — runner-up at GDG TechSprint '25 and TITANIUM 2026.
+              </p>
+              <TechIcons
+                items={[
+                  { slug: "firebase", name: "Firebase" },
+                  { slug: "flutter", name: "Flutter" },
+                  { slug: "dialogflow", name: "Dialogflow CX" },
+                ]}
+              />
             </div>
 
             <div className="tile proj glove c7" data-reveal data-d="100">
-              <p className="kicker tinted-k">Ongoing · expected Mar 2027 · Embedded C · IMU/Flex sensors · GenAI</p>
+              <ProjectGraphic variant="glove" />
+              <p className="kicker tinted-k">Ongoing · expected Mar 2027</p>
               <h3 className="tile-title">AI Sign Language Smart Glove</h3>
               <p className="body">
                 A wearable gesture recognition system built on IMU and flex
@@ -590,6 +839,7 @@ export default function Portfolio() {
                 speech-to-sign system generates avatar video with generative
                 AI, enabling two-way communication for hearing-impaired users.
               </p>
+              <TechIcons items={[{ slug: "c", name: "Embedded C" }]} />
             </div>
           </div>
         </section>
@@ -600,15 +850,66 @@ export default function Portfolio() {
           <div className="grid">
             <div className="tile c12 skills" data-reveal>
               {[
-                ["Languages", "Java · Python · Embedded C · JavaScript (ES6+) · C · SQL"],
-                ["Backend & Cloud", "FastAPI (Async) · Firebase (Cloud Functions, Firestore) · Node.js · PostgreSQL · GCP"],
-                ["AI & Systems", "Google ADK · LangGraph · Llama 3.1 · OpenAI API · Dialogflow CX · ChromaDB · Redis"],
-                ["Frontend & Mobile", "React.js · Flutter · Bootstrap · HTML5 · CSS3"],
-                ["Tools & Infra", "Git · Jira · NetworkX · Hyperledger Fabric · Amazon Neptune · Arduino IDE"],
-              ].map(([g, items], i) => (
+                {
+                  g: "Languages",
+                  items: "Java · Python · Embedded C · JavaScript (ES6+) · C · SQL",
+                  tech: [
+                    { slug: "python", name: "Python" },
+                    { slug: "javascript", name: "JavaScript" },
+                    { slug: "c", name: "C" },
+                    { slug: "java", name: "Java" },
+                  ],
+                },
+                {
+                  g: "Backend & Cloud",
+                  items: "FastAPI (Async) · Firebase (Cloud Functions, Firestore) · Node.js · PostgreSQL · GCP",
+                  tech: [
+                    { slug: "fastapi", name: "FastAPI" },
+                    { slug: "firebase", name: "Firebase" },
+                    { slug: "nodedotjs", name: "Node.js" },
+                    { slug: "postgresql", name: "PostgreSQL" },
+                    { slug: "googlecloud", name: "GCP" },
+                  ],
+                },
+                {
+                  g: "AI & Systems",
+                  items: "Google ADK · LangGraph · Llama 3.1 · OpenAI API · Dialogflow CX · ChromaDB · Redis",
+                  tech: [
+                    { slug: "google", name: "Google ADK" },
+                    { slug: "langchain", name: "LangGraph" },
+                    { slug: "meta", name: "Llama 3.1" },
+                    { slug: "openai", name: "OpenAI API" },
+                    { slug: "dialogflow", name: "Dialogflow CX" },
+                    { slug: "redis", name: "Redis" },
+                  ],
+                },
+                {
+                  g: "Frontend & Mobile",
+                  items: "React.js · Flutter · Bootstrap · HTML5 · CSS3",
+                  tech: [
+                    { slug: "react", name: "React" },
+                    { slug: "flutter", name: "Flutter" },
+                    { slug: "bootstrap", name: "Bootstrap" },
+                    { slug: "html5", name: "HTML5" },
+                    { slug: "css3", name: "CSS3" },
+                  ],
+                },
+                {
+                  g: "Tools & Infra",
+                  items: "Git · Jira · NetworkX · Hyperledger Fabric · Amazon Neptune · Arduino IDE",
+                  tech: [
+                    { slug: "git", name: "Git" },
+                    { slug: "jira", name: "Jira" },
+                    { slug: "hyperledger", name: "Hyperledger Fabric" },
+                    { slug: "amazonaws", name: "Amazon Neptune" },
+                    { slug: "arduino", name: "Arduino IDE" },
+                  ],
+                },
+              ].map(({ g, items, tech }, i) => (
                 <div className="skill-col" key={g} data-reveal data-d={i * 70}>
                   <p className="kicker">{g}</p>
                   <p className="skill-list">{items}</p>
+                  <TechIcons items={tech} delayBase={i * 70 + 80} />
                 </div>
               ))}
             </div>
@@ -620,7 +921,7 @@ export default function Portfolio() {
           <SectionHead kicker="Background" title="Education &amp; beyond" />
           <div className="grid">
             <div className="tile c5" data-reveal>
-              <img src={ASSETS.ssn} alt="SSN College of Engineering" className="edu-logo" />
+              <img src={ASSETS.ssn} alt="SSN College of Engineering" className="edu-logo" width={1280} height={558} loading="lazy" />
               <h3 className="tile-title sm">SSN College of Engineering</h3>
               <p className="sub">B.Tech, Information Technology · Expected May 2028</p>
               <p className="sub strong pad-t">GPA 8.29 / 10.0</p>
@@ -631,10 +932,10 @@ export default function Portfolio() {
               </p>
             </div>
 
-            <div className="tile c7" data-reveal data-d="90">
+            <div className="tile lead-tile c7" data-reveal data-d="90">
               <p className="kicker pad-b">Leadership</p>
               <div className="lead">
-                <img src={ASSETS.invente} alt="INVENTE" className="lead-logo" />
+                <img src={ASSETS.invente} alt="INVENTE" className="lead-logo" loading="lazy" width={1080} height={1080} />
                 <div>
                   <h4>Deputy Head, INVENTE</h4>
                   <p className="sub">SSN's flagship tech fest · Sep 2025</p>
@@ -642,14 +943,14 @@ export default function Portfolio() {
                 </div>
               </div>
               <div className="lead">
-                <img src={ASSETS.mun} alt="SSN-SNUC Model United Nations" className="lead-logo" />
+                <img src={ASSETS.mun} alt="SSN-SNUC Model United Nations" className="lead-logo lead-logo-lg" loading="lazy" width={1080} height={1080} />
                 <div>
                   <h4>Under Secretary General (Design), SSN-SNUC MUN</h4>
                   <p className="sub">SSN-SNUC Model United Nations</p>
                 </div>
               </div>
               <div className="lead">
-                <img src={ASSETS.ieee} alt="IEEE Computer Society" className="lead-logo" />
+                <img src={ASSETS.ieee} alt="IEEE Computer Society" className="lead-logo" loading="lazy" width={1080} height={1080} />
                 <div>
                   <h4>Core Committee, IEEE Computer Society</h4>
                   <p className="sub">SSN Chapter · Ongoing</p>
@@ -667,13 +968,18 @@ export default function Portfolio() {
                 kind, performing and producing.
               </p>
               <Piano />
+              <a className="gig-cta" href="https://ig.me/m/__ashvath__" target="_blank" rel="noreferrer">
+                <Instagram size={16} strokeWidth={1.8} />
+                Open to gigs, collabs &amp; production work
+                <ArrowUpRight size={15} className="tile-arrow" />
+              </a>
             </div>
 
             <div className="tile c5 insta" data-reveal data-d="100">
               <p className="kicker pad-b">Recent posts</p>
               <div className="insta-row">
-                {INSTA_POSTS.map(({ id, img }, i) => (
-                  <InstaCard key={id} id={id} img={img} index={i} />
+                {INSTA_POSTS.map(({ id, img, w, h, alt }, i) => (
+                  <InstaCard key={id} id={id} img={img} w={w} h={h} alt={alt} index={i} />
                 ))}
               </div>
               <a className="chip-link static" href={LINKS.instagram} target="_blank" rel="noreferrer">
@@ -688,7 +994,10 @@ export default function Portfolio() {
           <SectionHead kicker="Contact" title="Get in touch" />
           <div className="grid">
             <div className="tile c5 about" data-reveal>
-              <img src={ASSETS.podium} alt="Ashvath Parameswaran speaking at a podium" className="avatar" />
+              <div className="avatar-wrap">
+                <span className="avatar-glow" aria-hidden="true" />
+                <img src={ASSETS.podium} alt="Ashvath Parameswaran speaking at a podium" className="avatar" width={853} height={1280} loading="lazy" />
+              </div>
               <h3 className="tile-title sm">Ashvath Parameswaran</h3>
               <p className="body">
                 Software engineer working across retrieval, agents, and
@@ -698,7 +1007,7 @@ export default function Portfolio() {
 
             <div className="tile c7 cta" data-reveal data-d="100">
               <p className="kicker">Open to interesting problems</p>
-              <span className="cta-line">Let's talk.</span>
+              <span className="cta-line">Let's build.</span>
               <a className="cta-mail" href={LINKS.email}>
                 ashvath.paramesh@gmail.com <ArrowUpRight size={20} className="cta-arrow" />
               </a>
@@ -722,6 +1031,7 @@ export default function Portfolio() {
           </footer>
         </section>
       </main>
+      <ConsentBanner />
     </div>
   );
 }
@@ -729,9 +1039,8 @@ export default function Portfolio() {
 /* ============================= styles ============================== */
 
 const css = `
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap');
-@import url('https://fonts.cdnfonts.com/css/editors-note');
-@import url('https://fonts.cdnfonts.com/css/axiforma');
+/* fonts are loaded via <link> tags in index.html, not @import, so they start
+   fetching immediately instead of waiting on this JS-injected stylesheet */
 
 :root {
   --bg: #161617;
@@ -750,12 +1059,16 @@ const css = `
   --spring: cubic-bezier(.34,1.3,.4,1);
   --out: cubic-bezier(.22,1,.36,1);
   --r: 24px;
+  --r-lg: 28px;
+  --r-md: 18px;
+  --r-sm: 16px;
   --sidew: 72px;
 }
 .page.nav-open { --sidew: 212px; }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; background: var(--bg); }
+html, body { background: var(--bg); overflow-x: hidden; min-height: 100%; }
 
 .page {
   background: var(--bg);
@@ -768,17 +1081,28 @@ html { scroll-behavior: smooth; }
   position: relative;
 }
 
-/* background texture layers */
+/* background texture layers — animated at rest so the page feels quietly alive,
+   not just on scroll. .bg-grid motion is driven by useFluidGrid (idle sine
+   drift + a scroll-velocity spring that settles back to rest); the oversized
+   inset keeps the seam clear of the viewport at max displacement.
+   .bg-ambient breathes via opacity/scale only (GPU-cheap). */
 .bg-grid {
-  position: fixed; inset: 0; z-index: 0; pointer-events: none;
-  background-image: radial-gradient(rgba(255,255,255,0.028) 1px, transparent 1px);
+  position: fixed; inset: -150px; z-index: 0; pointer-events: none;
+  background-image: radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px);
   background-size: 28px 28px;
+  will-change: transform;
 }
 .bg-ambient {
   position: fixed; inset: 0; z-index: 0; pointer-events: none;
   background:
     radial-gradient(52% 42% at 8% -6%, rgba(138,124,255,0.07), transparent 70%),
     radial-gradient(46% 40% at 100% 108%, rgba(84,120,238,0.06), transparent 70%);
+  animation: ambientBreathe 26s ease-in-out infinite;
+  will-change: opacity, transform;
+}
+@keyframes ambientBreathe {
+  0%, 100% { opacity: .85; transform: scale(1); }
+  50%      { opacity: 1; transform: scale(1.035); }
 }
 
 a { color: inherit; text-decoration: none; }
@@ -848,7 +1172,13 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
   position: relative; z-index: 1;
 }
 .section { max-width: 1180px; margin: 0 auto; padding-top: clamp(56px, 9vh, 110px); }
-.section:first-of-type { padding-top: clamp(18px, 3vh, 40px); }
+.section:first-of-type { padding-top: clamp(28px, 4.5vh, 56px); }
+/* Deliberate floor, not a guess: the hero is intentionally landscape now
+   (short), so its own content height can no longer be relied on to clear
+   a viewport on its own. This guarantees #work never starts before the
+   viewport ends, at any screen height, without stretching the hero itself
+   out of its landscape proportions. */
+#home { min-height: 100vh; }
 #contact { padding-bottom: 40px; }
 
 .grid {
@@ -857,11 +1187,16 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
   gap: 14px;
   align-items: stretch;
 }
-.stack { display: flex; flex-direction: column; gap: 14px; }
+.stack { display: flex; flex-direction: column; gap: 14px; height: 100%; }
 .stack .tile { flex: 1; }
-.c3 { grid-column: span 3; } .c4 { grid-column: span 4; }
+/* Fit over shape: each card takes its own natural content height, flex-grow
+   only distributes any leftover height once both cards already fit — so
+   .glance (more content: location, degree, three link pills) can end up
+   taller than .now without either one clipping. */
+.stack .now, .stack .glance { flex: 1 1 auto; min-height: fit-content; }
+.c3 { grid-column: span 3; }
 .c5 { grid-column: span 5; } .c7 { grid-column: span 7; }
-.c8 { grid-column: span 8; } .c12 { grid-column: span 12; }
+.c9 { grid-column: span 9; } .c12 { grid-column: span 12; }
 
 /* ------------------------------ tiles ----------------------------- */
 .tile {
@@ -932,8 +1267,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 }
 .hero {
   position: relative; z-index: 1;
-  min-height: clamp(430px, 64vh, 580px);
-  height: 100%;
+  aspect-ratio: 3 / 2;
   border-radius: var(--r);
   overflow: hidden;
   display: flex; align-items: flex-end;
@@ -943,13 +1277,14 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .hero-img {
   width: 100%; height: 100%;
   object-fit: cover;
+  object-position: 40% 20%;
   animation: kenburns 38s ease-in-out infinite;
   will-change: transform;
 }
 @keyframes kenburns {
-  0%   { transform: scale(1.10) translate(0%, 0%); }
-  50%  { transform: scale(1.22) translate(-2.4%, 1.6%); }
-  100% { transform: scale(1.10) translate(0%, 0%); }
+  0%   { transform: scale(1.02) translate(0%, 0%); }
+  50%  { transform: scale(1.08) translate(-2.4%, 1.6%); }
+  100% { transform: scale(1.02) translate(0%, 0%); }
 }
 .hero-fade {
   position: absolute; inset: 0;
@@ -1031,7 +1366,14 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .xp-points p { color: var(--muted); font-size: 14px; }
 
 /* ---------------------------- projects ----------------------------- */
-.proj { display: flex; flex-direction: column; --tint: 156,146,190; }
+/* Flagship section: larger radius (--r-lg) than the rest of the site, and a
+   spotlight hover (left accent rule + tint) instead of the generic lift. */
+.proj {
+  position: relative;
+  display: flex; flex-direction: column;
+  border-radius: var(--r-lg);
+  --tint: 156,146,190;
+}
 .proj.sar    { --tint: 130,148,176; }
 .proj.gig    { --tint: 186,158,122; }
 .proj.ration { --tint: 130,162,144; }
@@ -1046,15 +1388,90 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
     radial-gradient(120% 90% at 88% -12%, rgba(var(--tint), 0.10), transparent 58%),
     var(--tile-2);
   border-color: rgba(var(--tint), 0.24);
+  transform: none;
 }
+.proj::before {
+  content: "";
+  position: absolute; left: 0; top: 22px; bottom: 22px; width: 2px;
+  background: rgba(var(--tint), 0.85);
+  transform: scaleY(0); transform-origin: top;
+  transition: transform .5s var(--out);
+  pointer-events: none;
+}
+.proj:hover::before { transform: scaleY(1); }
+.proj > *:not(.proj-graphic) { position: relative; z-index: 1; }
 .tinted-k { color: var(--faint); }
+
+/* node-graph overlay standing in the corner where the numeral used to be —
+   same graphic, same size, on every card; tinted per-card via currentColor
+   + --tint. Glove is the exception: .proj-graphic-wide runs the full width
+   of the card as a horizontal band instead of sitting in one corner. */
+.proj-graphic {
+  position: absolute; z-index: 0; right: -4px; bottom: -4px;
+  width: clamp(100px, 12vw, 140px); height: auto;
+  color: rgb(var(--tint));
+  opacity: .34;
+  pointer-events: none;
+  transition: opacity .5s ease;
+}
+.proj-graphic-wide {
+  /* lower in the card, clear of the body text above and still clear of the
+     tech-row pinned to the true bottom via margin-top:auto */
+  left: 0; right: 0; bottom: 15%;
+  width: auto; height: clamp(46px, 8vw, 68px);
+}
+.proj:hover .proj-graphic { opacity: .5; }
+.pg-line { stroke: currentColor; stroke-width: 1; opacity: .5; }
+.pg-node { fill: currentColor; animation: pgNode 3.2s ease-in-out infinite; }
+.pg-node:nth-of-type(2) { animation-delay: .3s; }
+.pg-node:nth-of-type(3) { animation-delay: .6s; }
+.pg-node:nth-of-type(4) { animation-delay: .9s; }
+.pg-node:nth-of-type(5) { animation-delay: 1.2s; }
+.pg-node:nth-of-type(6) { animation-delay: 1.5s; }
+.pg-pulse {
+  stroke: currentColor; stroke-width: 1.6; stroke-linecap: round;
+  stroke-dasharray: 12 210;
+  animation: pgFlow 3.4s linear infinite;
+}
+.pg-pulse-b { animation-duration: 4.1s; animation-delay: .6s; }
+@keyframes pgNode {
+  0%, 100% { opacity: .45; }
+  50% { opacity: 1; }
+}
+@keyframes pgFlow {
+  from { stroke-dashoffset: 210; }
+  to   { stroke-dashoffset: -22; }
+}
 .proj .body { margin-top: 4px; }
 .proj-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-.proj-foot { margin-top: auto; padding-top: 24px; }
-.proj-foot .big { color: rgba(var(--tint), 0.95); }
+.proj-stat { color: var(--muted); font-size: 13.5px; margin-top: 16px; max-width: 42ch; }
+.proj-figure {
+  font-family: var(--display);
+  font-size: clamp(26px, 2.4vw, 32px);
+  color: rgba(var(--tint), 0.95);
+  letter-spacing: .01em;
+}
 .gig-lockup { display: flex; align-items: center; gap: 13px; margin: 10px 0 6px; }
 .gig-lockup img { width: 40px; height: 40px; }
 .gig-lockup .tile-title { margin: 0; }
+
+/* tech-stack icon row — muted by default, brand color revealed on hover */
+.tech-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.proj .tech-row { margin-top: auto; padding-top: 22px; }
+.tech-ic {
+  width: 16px; height: 16px;
+  filter: brightness(0) invert(1) opacity(.62);
+  transition: filter .3s ease, transform .3s var(--spring);
+}
+.tech-ic:hover {
+  filter: brightness(0) invert(1) opacity(1)
+    drop-shadow(0 0 4px rgba(255,255,255,0.85))
+    drop-shadow(0 0 10px rgba(138,124,255,0.65));
+  transform: translateY(-1px) scale(1.14);
+}
+.tech-ic[data-reveal] { transform: translateY(6px); }
+.tech-ic[data-reveal].in { transform: none; }
+.tech-ic:hover[data-reveal].in { transform: translateY(-1px) scale(1.14); }
 .chip-link {
   display: inline-flex; align-items: center; gap: 5px;
   font-size: 12.5px; font-weight: 600; color: var(--muted);
@@ -1067,16 +1484,55 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .chip-link.static { margin-top: 18px; align-self: flex-start; }
 
 /* ------------------------------ skills ----------------------------- */
-.skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 26px; }
+/* Reframed as a spec sheet, not a card grid: flatter radius, thin rule
+   dividers between columns instead of implied boxes, no hover lift — the
+   only motion is the tech-icon color reveal (see .tech-ic). */
+.skills {
+  border-radius: var(--r-md);
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 0;
+}
+.skills:hover { transform: none; }
+.skill-col {
+  padding: 4px 26px;
+  border-left: 1px solid var(--line);
+}
+.skill-col:first-child { border-left: none; padding-left: 0; }
 .skill-list { color: var(--muted); font-size: 13.5px; line-height: 1.85; margin-top: 12px; }
+.skill-col .tech-row { margin-top: 18px; }
 
 /* ---------------------------- background --------------------------- */
 .edu-logo { height: 34px; width: auto; margin-bottom: 16px; filter: brightness(1.9) saturate(.7); }
-.lead { display: flex; gap: 16px; align-items: flex-start; padding: 16px 0; }
+
+/* Leadership: a list, not a card grid — flatter radius than the project
+   cards, no lift, role titles carry real weight via the display face, and
+   each row gets a left accent bar on hover instead of no feedback at all. */
+.lead-tile { border-radius: var(--r-sm); }
+.lead-tile:hover { transform: none; }
+.lead {
+  position: relative;
+  display: flex; gap: 18px; align-items: flex-start;
+  padding: 18px 0 18px 16px;
+  margin-left: -16px;
+  transition: background .3s ease;
+}
+.lead::before {
+  content: "";
+  position: absolute; left: 0; top: 8px; bottom: 8px; width: 2px;
+  background: var(--accent);
+  transform: scaleY(0); transform-origin: top;
+  transition: transform .4s var(--out);
+}
+.lead:hover::before { transform: scaleY(1); }
 .lead + .lead { border-top: 1px solid var(--line); }
-.lead h4 { font-size: 14.5px; font-weight: 600; }
+.lead h4 {
+  font-family: var(--serif); font-weight: 500;
+  font-size: 19px; letter-spacing: .002em;
+}
+.lead .sub { margin-top: 4px; }
 .lead .fine { margin-top: 6px; }
-.lead-logo { height: 42px; width: 42px; object-fit: contain; flex: 0 0 42px; margin-top: 2px; }
+.lead-logo { height: 42px; width: 42px; object-fit: contain; flex: 0 0 42px; margin-top: 4px; }
+.lead-logo-lg { height: 60px; width: 60px; flex: 0 0 60px; margin-top: -5px; }
 
 /* piano */
 .music { display: flex; flex-direction: column; }
@@ -1091,23 +1547,61 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
   padding-top: 5px; /* felt strip */
   box-shadow: inset 0 5px 0 #0e0e10, inset 0 6px 0 rgba(138,124,255,0.35);
 }
-.piano-whites { display: flex; height: 100%; }
+.piano-whites { display: flex; height: 100%; pointer-events: auto; }
 .pkey {
   flex: 1;
   background: linear-gradient(180deg, #f2f2f4 0%, #dededf 88%, #c9c9cc 100%);
   border-right: 1px solid rgba(0,0,0,0.28);
   border-radius: 0 0 3px 3px;
   transform-origin: top center;
+  cursor: pointer;
+  transition: transform .16s cubic-bezier(.22,1,.36,1), background .18s ease, box-shadow .18s ease;
 }
 .pkey:last-child { border-right: none; }
+.pkey:hover {
+  transition: transform .06s ease-out, background .1s ease, box-shadow .12s ease;
+  transform: translateY(2px) scaleY(0.988);
+  background: linear-gradient(180deg, #e2ddfb 0%, #c3b8f6 100%);
+  box-shadow: 0 0 16px rgba(138,124,255,0.45);
+}
 .bkey {
   position: absolute; top: 5px; height: 61%;
   background: linear-gradient(180deg, #2a2a2e 0%, #131316 78%, #08080a 100%);
   border-radius: 0 0 3px 3px;
   z-index: 2;
   box-shadow: 0 2px 4px rgba(0,0,0,0.55), inset 0 -4px 0 rgba(255,255,255,0.05);
+  cursor: pointer;
+  transition: transform .16s cubic-bezier(.22,1,.36,1), background .18s ease, box-shadow .18s ease;
+}
+.bkey:hover {
+  transition: transform .06s ease-out, background .1s ease, box-shadow .12s ease;
+  transform: translateY(2px);
+  background: linear-gradient(180deg, #4c3c82 0%, #241b40 78%, #120c22 100%);
+  box-shadow: 0 0 14px rgba(138,124,255,0.55), inset 0 -4px 0 rgba(255,255,255,0.08);
 }
 .piano.play .pkey.lit { animation: keypress 4.2s ease-in-out infinite; }
+
+/* gig/collab CTA — bolder than a chip-link since this needs to read as a
+   real invitation, not buried text */
+.gig-cta {
+  display: inline-flex; align-items: center; gap: 9px;
+  align-self: flex-start;
+  margin-top: 22px;
+  font-size: 13.5px; font-weight: 600; color: var(--text);
+  background: linear-gradient(135deg, rgba(214,101,138,0.16), rgba(138,124,255,0.16));
+  border: 1px solid rgba(214,101,138,0.28);
+  border-radius: 999px;
+  padding: 11px 18px 11px 16px;
+  transition: border-color .25s ease, background .3s ease, transform .3s var(--spring);
+}
+.gig-cta svg:first-child { color: #d6658a; flex: 0 0 auto; }
+.gig-cta .tile-arrow { margin-left: 2px; }
+.gig-cta:hover {
+  border-color: rgba(214,101,138,0.5);
+  background: linear-gradient(135deg, rgba(214,101,138,0.24), rgba(138,124,255,0.24));
+  transform: translateY(-1px);
+}
+.gig-cta:hover .tile-arrow { transform: translate(3px,-3px); color: var(--text); }
 @keyframes keypress {
   0%, 12%, 100% {
     transform: translateY(0) scaleY(1);
@@ -1159,13 +1653,24 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 
 /* ----------------------------- contact ----------------------------- */
 .about { display: flex; flex-direction: column; align-items: flex-start; }
+.about .body { margin-top: 4px; }
+.avatar-wrap { position: relative; width: 116px; height: 116px; margin-bottom: 18px; }
+.avatar-glow {
+  position: absolute; inset: -22%;
+  background: radial-gradient(58% 58% at 50% 40%, rgba(138,124,255,0.2), transparent 75%);
+  filter: blur(22px);
+  animation: markPulse 6s ease-in-out infinite;
+  pointer-events: none;
+}
 .avatar {
-  width: 96px; height: 96px; border-radius: 50%;
+  position: relative;
+  width: 116px; height: 116px;
+  border-radius: 50%;
   object-fit: cover; object-position: 62% 12%;
   border: 1px solid var(--line-hi);
-  margin-bottom: 18px;
+  transition: transform .5s var(--spring);
 }
-.about .body { margin-top: 4px; }
+.about:hover .avatar { transform: scale(1.035); }
 
 .cta {
   display: flex; flex-direction: column; justify-content: flex-end;
@@ -1211,6 +1716,34 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
   padding: 36px 6px 10px;
 }
 
+/* ------------------------- cookie consent --------------------------- */
+.consent-banner {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 16px;
+  padding: 16px clamp(18px, 4vw, 28px);
+  padding-bottom: max(16px, env(safe-area-inset-bottom));
+  background: rgba(26,26,28,0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-top: 1px solid var(--line);
+}
+.consent-banner p { color: var(--muted); font-size: 13px; max-width: 56ch; }
+.consent-actions { display: flex; gap: 10px; flex: 0 0 auto; }
+.consent-btn {
+  font-size: 12.5px; font-weight: 600;
+  border-radius: 999px; padding: 9px 18px;
+  color: #161617; background: var(--text);
+  transition: opacity .25s ease, transform .3s var(--spring);
+}
+.consent-btn:hover { transform: translateY(-1px); opacity: .92; }
+.consent-btn.ghost { color: var(--muted); background: none; border: 1px solid var(--line); }
+.consent-btn.ghost:hover { color: var(--text); border-color: var(--line-hi); background: none; }
+
+@media (max-width: 720px) {
+  .consent-banner { bottom: 68px; flex-direction: column; align-items: flex-start; }
+}
+
 /* ------------------------------ reveal ----------------------------- */
 [data-reveal] {
   opacity: 0;
@@ -1227,13 +1760,16 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
   .hero-img { animation: none; }
   .plate { animation: none; }
   .piano.play .pkey.lit { animation: none; }
+  .bg-ambient { animation: none; }
+  .lead, .tech-ic, .pkey, .bkey { transition: none; }
+  .pg-node, .pg-pulse { animation: none; }
 }
 
 /* ---------------------------- responsive --------------------------- */
 @media (max-width: 1040px) {
-  .c8, .c7 { grid-column: span 12; }
-  .c5, .c4 { grid-column: span 6; }
-  .stack.c4 { grid-column: span 12; flex-direction: row; }
+  .c9, .c7 { grid-column: span 12; }
+  .c5 { grid-column: span 6; }
+  .stack.c3 { grid-column: span 12; flex-direction: row; }
   .xp-points { grid-template-columns: 1fr; }
   .xp-highlight { grid-template-columns: 1fr; gap: 14px; }
 }
@@ -1253,9 +1789,10 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
   .side-items { flex-direction: row; }
   .side-btn { width: 44px; }
   .side-pill { width: 44px; }
-  .c5, .c4 { grid-column: span 12; }
-  .stack.c4 { flex-direction: column; }
-  .hero { min-height: 72vh; }
+  .c5 { grid-column: span 12; }
+  .stack.c3 { flex-direction: column; }
+  .skill-col { border-left: none; border-top: 1px solid var(--line); padding: 20px 0 0; }
+  .skill-col:first-child { border-top: none; padding-top: 0; }
   .xp-right { margin-left: 0; text-align: left; }
   .footer { flex-direction: column; gap: 4px; }
   .insta-row { grid-template-columns: repeat(3, 1fr); }

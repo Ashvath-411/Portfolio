@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ashvath-411.github.io/Portfolio/sitemap.xml
