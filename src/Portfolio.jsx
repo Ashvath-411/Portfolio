@@ -77,7 +77,7 @@ const LINKS = {
   linkedin: "https://www.linkedin.com/in/ashvath-parameswaran/",
   github: "https://github.com/Ashvath-411",
   instagram: "https://www.instagram.com/__ashvath__/?hl=en",
-  gigflow: "https://heroic-twilight-d6f195.netlify.app/",
+  gigflow: "https://gigflow-analytics.netlify.app/",
   resume: "https://drive.google.com/file/d/1pEslLih8DNCKED7MHrhLlNz5DdLCnvkY/view?usp=sharing",
 };
 
